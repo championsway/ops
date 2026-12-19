@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scorecard setup checklist</title>
+<meta name="claude:search" content="A setup checklist for connecting a marketing scorecard app to social media and Google accounts. Each step has a link to open, what to click, and a checkbox to tick off. Looks like a clean newspaper-style to-do list grouped by platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#271e1a);--ink:light-dark(#1a1817,#f3ebe7);--mut:light-dark(#5a524e,#b8aca6);--teal:light-dark(#0d7680,#4fc1cb);--cla:light-dark(#990f3d,#ff7aa3);--line:light-dark(#efc9bf,#3a2e29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:28px 16px 60px}
+h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px}
+h2{font-weight:800;font-size:24px;margin:36px 0 4px}
+.lede{font-size:18px;max-width:65ch;margin:0 0 8px}
+.meta{color:var(--mut);font-size:14px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:18px 0 6px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.why{color:var(--mut);margin:0 0 10px;max-width:65ch}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px}
+li.done{opacity:.55}li.done b{text-decoration:line-through}
+input[type=checkbox]{width:26px;height:26px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+b{font-size:17px}
+p{margin:4px 0 0}
+a.go{display:inline-block;margin-top:8px;padding:10px 14px;min-height:44px;background:var(--teal);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.wait{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--cla)}
+.note{background:var(--card);border-left:4px solid var(--cla);padding:12px 16px;border-radius:6px;margin-top:20px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body><main>
+<h1>Connect your channels to the scorecard</h1>
+<p class="lede">Do these in order when you're at your computer. Google Business Profile is first because Google's approval takes the longest. Every step after that can be done the same day.</p>
+<p class="meta">About 60–90 minutes total. Checkmarks are saved in this browser.</p>
+<div class="bar"><i id="pb"></i></div><p class="meta" id="pc"></p>
+<div id="list"></div>
+<div class="note"><b>Never paste passwords or keys into a chat.</b><p>When a step gives you an ID, secret or token, keep that tab open. Claude will tell you where it goes in Replit's Secrets panel, where it stays private.</p></div>
+</main>
+<script>
+{
+const G=[
+{h:"1. Google: create one project for everything",w:"YouTube, your website stats and Google Business Profile all connect through one Google Cloud project. Sign in with the Google account that owns your YouTube channel and Business Profile.",s:[
+["Create a Google Cloud project","Name it championsway-scorecard. When it's created, copy the Project number from the dashboard; the next step asks for it.","https://console.cloud.google.com/projectcreate"],
+["Request Google Business Profile API access","This page explains the requirements and links to the access request form. Use the email that manages your Business Profile and paste the project number. Approval can take days to weeks, which is why it's first.","https://developers.google.com/my-business/content/prereqs",1],
+["Turn on the YouTube Data API v3","Click Enable. Make sure championsway-scorecard is selected at the top.","https://console.cloud.google.com/apis/library/youtube.googleapis.com"],
+["Turn on the YouTube Analytics API","Click Enable.","https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com"],
+["Turn on the Google Analytics Data API","Click Enable. This is for your website's visitor numbers.","https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com"],
+["Set up the Google sign-in screen","Choose External, app name Champion's Way Scorecard, your email for support, and add yourself as a test user. Then publish it to In production. Otherwise the connection stops working every 7 days.","https://console.cloud.google.com/auth/overview"],
+["Create the OAuth client","Create credentials → OAuth client ID → Web application. Leave this tab open: Claude will give you the redirect address to paste once the Replit app is published.","https://console.cloud.google.com/apis/credentials",1]]},
+{h:"2. Website: confirm Google Analytics",w:"If your website already has Google Analytics, you only need the property ID. If not, tell Claude what your site is built on.",s:[
+["Open Google Analytics","Go to Admin → Property details and copy the Property ID (a number). If you see no property, your site isn't tracked yet.","https://analytics.google.com/"]]},
+{h:"3. Facebook and Instagram (Meta)",w:"Both run through one Meta developer app. For your own page, it usually works without Meta's review.",s:[
+["Make sure Instagram is linked to your Facebook Page","In Business Settings → Accounts → Instagram accounts, Champion's Way Instagram should be listed. It must be a Business or Creator account.","https://business.facebook.com/settings"],
+["Register as a Meta developer","Use your personal Facebook login, the one that's an admin of the Champion's Way Page.","https://developers.facebook.com/async/registration"],
+["Create the Meta app","Name it Champion's Way Scorecard. Pick the use case for managing a Page / Instagram insights (or Other → Business). Afterward, copy the App ID and App Secret from App settings → Basic.","https://developers.facebook.com/apps/creation/"],
+["Open the Graph API Explorer","Leave it open. You and Claude will use it together to create the long-lasting Page access token, with permissions pages_show_list, pages_read_engagement, read_insights, instagram_basic, instagram_manage_insights.","https://developers.facebook.com/tools/explorer/",1]]},
+{h:"4. TikTok",w:"TikTok reviews every app, and the review needs a privacy policy link. Do the registration now; Claude will add a privacy page to the Replit app so you can submit.",s:[
+["Register as a TikTok developer","Log in with the Champion's Way TikTok account.","https://developers.tiktok.com/"],
+["Create the TikTok app","Add the Login Kit and the Display API with scopes user.info.basic, user.info.stats and video.list. Save it as a draft. Submit it after the privacy page exists.","https://developers.tiktok.com/apps",1]]},
+{h:"5. Replit: check the app",w:"The scorecard app is being built in your Replit account right now.",s:[
+["Open the app in Replit","See it running in the preview. Tell Claude anything you want changed.","https://replit.com/@championsway3j2/TerrificYearlyErrors"]]}
+];
+const K="cw-setup-v1";let done={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L=document.getElementById("list");
+L.innerHTML=G.map((g,i)=>`<h2>${esc(g.h)}</h2><p class="why">${esc(g.w)}</p><ol>${g.s.map((s,j)=>{const id=`s${i}-${j}`;return `<li id="li-${id}"><input type="checkbox" id="${id}" aria-label="${esc(s[0])} done"><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p>${s[3]?'<span class="wait">Has a waiting period or needs Claude for the last part</span><br>':''}<a class="go" href="${s[2]}" target="_blank" rel="noopener">Open ${esc(new URL(s[2]).hostname)}</a></div></li>`}).join("")}</ol>`).join("");
+const all=[...L.querySelectorAll("input")];
+function upd(){let n=0;all.forEach(c=>{c.checked=!!done[c.id];c.closest("li").classList.toggle("done",c.checked);if(c.checked)n++});document.getElementById("pb").style.width=(n/all.length*100)+"%";document.getElementById("pc").textContent=`${n} of ${all.length} steps done`}
+L.addEventListener("change",e=>{done[e.target.id]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}upd()});
+upd();
+}
+</script></body></html>
